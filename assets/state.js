@@ -2,9 +2,11 @@ var STORE_KEY = "topic-overlay.v1";
 var DEFAULT_STATE = {
 	topic: "",
 	visible: true,
-	label: "今の話題",
+	label: "話題",
 	presets: ["おはよう挨拶募集中", "初見さん質問タイム"],
 	style: {
+		theme: "cool",
+		font: "zen-maru",
 		fontSize: 44,
 		textColor: "#ffffff",
 		labelColor: "#ffd166",

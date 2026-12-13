@@ -77,5 +77,17 @@
 		b.addEventListener("click", function () { st.style.align = b.dataset.align; renderSegs(); commit(); });
 	});
 
-	renderPresets(); renderToggle(); renderSegs();
+	var themeSegs = document.querySelectorAll(".seg[data-theme]");
+	function renderTheme() {
+		themeSegs.forEach(function (b) { b.classList.toggle("is-on", b.dataset.theme === st.style.theme); });
+		$("customFields").style.display = st.style.theme === "custom" ? "" : "none";
+	}
+	themeSegs.forEach(function (b) {
+		b.addEventListener("click", function () { st.style.theme = b.dataset.theme; renderTheme(); commit(); });
+	});
+
+	$("font").value = st.style.font || "zen-maru";
+	$("font").addEventListener("change", function () { st.style.font = this.value; commit(); });
+
+	renderPresets(); renderToggle(); renderSegs(); renderTheme();
 })();
