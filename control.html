@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Topic Overlay Control</title>
+	<link rel="stylesheet" href="assets/control.css">
+</head>
+<body>
+	<section class="sect">
+		<div class="row">
+			<input type="text" id="topic" placeholder="今の話題" autocomplete="off">
+			<button type="button" id="clear">消す</button>
+			<button type="button" id="toggle" aria-pressed="true">表示中</button>
+		</div>
+	</section>
+
+	<section class="sect">
+		<div class="secttl">プリセット</div>
+		<div id="presets"></div>
+		<div class="row">
+			<button type="button" id="addPreset">今の話題を保存</button>
+		</div>
+	</section>
+
+	<section class="sect">
+		<div class="secttl">見た目</div>
+		<div class="field"><span class="flabel">ラベル</span><input type="text" id="label" autocomplete="off"></div>
+		<div class="field"><span class="flabel">文字サイズ</span><input type="range" id="fontSize" min="20" max="96" step="1"><span class="opval" id="fontSizeText"></span></div>
+		<div class="field"><span class="flabel">文字色</span><input type="color" id="textColor" class="cplate"></div>
+		<div class="field"><span class="flabel">ラベル色</span><input type="color" id="labelColor" class="cplate"></div>
+		<div class="field"><span class="flabel">背景色</span><input type="color" id="bgColor" class="cplate"></div>
+		<div class="field"><span class="flabel">背景の不透明度</span><input type="range" id="bgOpacity" min="0" max="100" step="1"><span class="opval" id="bgOpacityText"></span></div>
+		<div class="field"><span class="flabel">角丸</span><input type="range" id="radius" min="0" max="48" step="1"><span class="opval" id="radiusText"></span></div>
+		<div class="field"><span class="flabel">揃え</span><span class="segset" role="group" aria-label="揃え"><button type="button" class="seg" data-align="left">左</button><button type="button" class="seg" data-align="center">中央</button><button type="button" class="seg" data-align="right">右</button></span></div>
+	</section>
+
+	<script src="assets/state.js"></script>
+	<script src="assets/control.js"></script>
+</body>
+</html>

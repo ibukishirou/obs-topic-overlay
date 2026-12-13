@@ -1,0 +1,41 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+	background: #1e1e1e; color: #e8e8e8;
+	font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+	font-size: 14px; padding: 10px;
+}
+.sect { margin-bottom: 16px; }
+.secttl { font-weight: 700; margin-bottom: 8px; }
+.row { display: flex; gap: 6px; }
+input[type="text"] {
+	flex: 1; min-width: 0;
+	background: #2b2b2b; color: #fff;
+	border: 1px solid #4a4a4a; border-radius: 6px;
+	padding: 8px 10px; font-size: 15px;
+}
+button {
+	background: #333; color: #e8e8e8;
+	border: 1px solid #4a4a4a; border-radius: 6px;
+	padding: 8px 12px; font-size: 13px; cursor: pointer; flex: none;
+}
+button:hover { background: #3d3d3d; }
+#toggle[aria-pressed="false"] { background: #5a2b2b; }
+#presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.preset { display: inline-flex; align-items: stretch; }
+.preset .apply { border-radius: 6px 0 0 6px; }
+.preset .del { border-radius: 0 6px 6px 0; border-left: none; padding: 8px 8px; color: #aaa; }
+.field {
+	display: flex; align-items: center; gap: 8px;
+	padding: 5px 0;
+}
+.flabel { width: 110px; flex: none; }
+.field input[type="text"] { flex: 1; padding: 5px 8px; font-size: 14px; }
+.field input[type="range"] { flex: 1; min-width: 0; }
+.opval { width: 44px; flex: none; text-align: right; }
+.cplate { width: 48px; height: 28px; border: none; background: none; padding: 0; cursor: pointer; }
+.segset { display: inline-flex; }
+.seg { border-radius: 0; }
+.seg:first-child { border-radius: 6px 0 0 6px; }
+.seg:last-child { border-radius: 0 6px 6px 0; }
+.seg + .seg { border-left: none; }
+.seg.is-on { background: #2f6fb2; color: #fff; }
