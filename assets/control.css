@@ -113,3 +113,11 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 .card .handle:active { cursor: grabbing; }
 
 .card .topic { resize: none; overflow: hidden; line-height: 1.4; }
+
+.applybtn {
+	width: 100%; padding: 10px; margin-bottom: 8px;
+	background: var(--accent); color: #fff; border: none;
+	border-radius: var(--radius); font: inherit; font-size: 14px;
+	font-weight: 700; cursor: pointer;
+}
+.applybtn:disabled { opacity: .35; cursor: default; }

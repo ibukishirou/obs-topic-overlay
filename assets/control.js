@@ -3,6 +3,17 @@
 	var $ = function (id) { return document.getElementById(id); };
 	var rowsEl = $("rows"), presetsEl = $("presets");
 	var selected = 0;
+	// 入力中の下書き。反映ボタンで st.rows に確定するまで view には出さない
+	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
+	function syncDrafts() {
+		drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
+	}
+	function isDirty() {
+		return drafts.some(function (d, i) {
+			return !st.rows[i] || d.label !== st.rows[i].label || d.topic !== st.rows[i].topic;
+		});
+	}
+	function renderApply() { $("applyRows").disabled = !isDirty(); }
 
 	function commit() { saveState(st); }
 
@@ -33,28 +44,29 @@
 			handle.title = "ドラッグで並び替え";
 			r1.appendChild(handle);
 			var label = document.createElement("input");
-			label.type = "text"; label.className = "label"; label.value = row.label;
+			label.type = "text"; label.className = "label"; label.value = drafts[i].label;
 			label.placeholder = "ラベル"; label.autocomplete = "off";
 			label.setAttribute("aria-label", (i + 1) + "段目のラベル");
 			label.addEventListener("focus", function () { select(i); });
-			label.addEventListener("input", function () { row.label = label.value; commit(); });
+			label.addEventListener("input", function () { drafts[i].label = label.value; renderApply(); });
 			var del = document.createElement("button");
 			del.type = "button"; del.className = "del"; del.textContent = "×";
 			del.setAttribute("aria-label", (i + 1) + "段目を削除");
 			del.addEventListener("click", function () {
 				st.rows.splice(i, 1);
 				if (!st.rows.length) st.rows = [{ label: "話題", topic: "" }];
+				syncDrafts();
 				if (selected >= st.rows.length) selected = st.rows.length - 1;
 				renderRows(); commit();
 			});
 			r1.appendChild(label); r1.appendChild(del);
 
 			var topic = document.createElement("textarea");
-			topic.className = "topic"; topic.value = row.topic; topic.rows = 1;
+			topic.className = "topic"; topic.value = drafts[i].topic; topic.rows = 1;
 			topic.placeholder = "今の話題"; topic.autocomplete = "off";
 			topic.setAttribute("aria-label", (i + 1) + "段目の話題");
 			topic.addEventListener("focus", function () { select(i); });
-			topic.addEventListener("input", function () { row.topic = topic.value; fit(topic); commit(); });
+			topic.addEventListener("input", function () { drafts[i].topic = topic.value; fit(topic); renderApply(); });
 			requestAnimationFrame(function () { fit(topic); });
 
 			card.appendChild(r1); card.appendChild(topic);
@@ -91,6 +103,7 @@
 					if (to !== from) {
 						var row = st.rows.splice(from, 1)[0];
 						st.rows.splice(to, 0, row);
+						syncDrafts();
 						selected = to;
 						commit();
 					}
@@ -103,6 +116,7 @@
 			rowsEl.appendChild(card);
 		});
 		$("addRow").style.display = st.rows.length >= 3 ? "none" : "";
+		renderApply();
 	}
 
 	function fit(el) {
@@ -118,9 +132,15 @@
 		});
 	}
 
+	$("applyRows").addEventListener("click", function () {
+		st.rows = drafts.map(function (d) { return { label: d.label, topic: d.topic }; });
+		commit(); renderApply();
+	});
+
 	$("addRow").addEventListener("click", function () {
 		if (st.rows.length >= 3) return;
 		st.rows.push({ label: "話題", topic: "" });
+		syncDrafts();
 		selected = st.rows.length - 1;
 		renderRows(); commit();
 		var inputs = rowsEl.querySelectorAll(".topic");
@@ -136,6 +156,7 @@
 			apply.type = "button"; apply.className = "apply"; apply.textContent = p;
 			apply.addEventListener("click", function () {
 				st.rows[selected].topic = p;
+				syncDrafts();
 				renderRows(); commit();
 			});
 			var del = document.createElement("button");
@@ -150,7 +171,7 @@
 	}
 
 	$("addPreset").addEventListener("click", function () {
-		var t = st.rows[selected].topic.trim();
+		var t = drafts[selected].topic.trim();
 		if (!t || st.presets.indexOf(t) !== -1) return;
 		st.presets.push(t); renderPresets(); commit();
 	});
