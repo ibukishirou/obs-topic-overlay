@@ -47,13 +47,13 @@ header {
 }
 .card.is-selected { border-color: var(--accent); }
 .card .r1 { display: flex; gap: 6px; margin-bottom: 6px; }
-input[type="text"] {
+input[type="text"], textarea {
 	background: var(--field-hi); color: var(--text);
 	border: 1px solid var(--border); border-radius: 6px;
 	padding: 7px 9px; font: inherit; font-size: 14px;
 	min-width: 0;
 }
-input[type="text"]:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
 .card .label { width: 110px; flex: none; }
 .card .topic { width: 100%; }
 .card .del {
@@ -111,3 +111,5 @@ input[type="text"]:focus { outline: 1px solid var(--accent); border-color: var(-
 	font-size: 15px;
 }
 .card .handle:active { cursor: grabbing; }
+
+.card .topic { resize: none; overflow: hidden; line-height: 1.4; }

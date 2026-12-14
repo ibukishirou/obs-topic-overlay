@@ -21,7 +21,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: transparen
 	to { opacity: 1; transform: none; }
 }
 .pill .label { flex: none; white-space: nowrap; }
-.pill .topic { overflow-wrap: anywhere; }
+.pill .topic { overflow-wrap: anywhere; white-space: pre-line; }
 
 /* キャンディ — subscriber-goal のキャンディ準拠（背景色は段別設定） */
 .pill[data-theme="candy"] {

@@ -49,12 +49,13 @@
 			});
 			r1.appendChild(label); r1.appendChild(del);
 
-			var topic = document.createElement("input");
-			topic.type = "text"; topic.className = "topic"; topic.value = row.topic;
+			var topic = document.createElement("textarea");
+			topic.className = "topic"; topic.value = row.topic; topic.rows = 1;
 			topic.placeholder = "今の話題"; topic.autocomplete = "off";
 			topic.setAttribute("aria-label", (i + 1) + "段目の話題");
 			topic.addEventListener("focus", function () { select(i); });
-			topic.addEventListener("input", function () { row.topic = topic.value; commit(); });
+			topic.addEventListener("input", function () { row.topic = topic.value; fit(topic); commit(); });
+			requestAnimationFrame(function () { fit(topic); });
 
 			card.appendChild(r1); card.appendChild(topic);
 
@@ -102,6 +103,11 @@
 			rowsEl.appendChild(card);
 		});
 		$("addRow").style.display = st.rows.length >= 3 ? "none" : "";
+	}
+
+	function fit(el) {
+		el.style.height = "auto";
+		el.style.height = el.scrollHeight + "px";
 	}
 
 	function select(i) {
