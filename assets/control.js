@@ -28,6 +28,10 @@
 
 			var r1 = document.createElement("div");
 			r1.className = "r1";
+			var handle = document.createElement("span");
+			handle.className = "handle"; handle.textContent = "⠿";
+			handle.title = "ドラッグで並び替え";
+			r1.appendChild(handle);
 			var label = document.createElement("input");
 			label.type = "text"; label.className = "label"; label.value = row.label;
 			label.placeholder = "ラベル"; label.autocomplete = "off";
@@ -53,6 +57,48 @@
 			topic.addEventListener("input", function () { row.topic = topic.value; commit(); });
 
 			card.appendChild(r1); card.appendChild(topic);
+
+			handle.addEventListener("pointerdown", function (ev) {
+				ev.preventDefault();
+				select(i);
+				var startY = ev.clientY;
+				var cards = Array.prototype.slice.call(rowsEl.querySelectorAll(".card"));
+				var rects = cards.map(function (c) { return c.getBoundingClientRect(); });
+				var from = i, to = i;
+				card.classList.add("is-dragging");
+				function move(e) {
+					var dy = e.clientY - startY;
+					card.style.transform = "translateY(" + dy + "px)";
+					to = from;
+					rects.forEach(function (r, j) {
+						if (j === from) return;
+						var mid = r.top + r.height / 2;
+						if (j < from && e.clientY < mid && to > j) to = j;
+						if (j > from && e.clientY > mid && to < j) to = j;
+					});
+					cards.forEach(function (c, j) {
+						if (j === from) return;
+						var shift = 0;
+						if (from < to && j > from && j <= to) shift = -(rects[from].height + 8);
+						if (from > to && j < from && j >= to) shift = rects[from].height + 8;
+						c.style.transform = shift ? "translateY(" + shift + "px)" : "";
+					});
+				}
+				function up() {
+					document.removeEventListener("pointermove", move);
+					document.removeEventListener("pointerup", up);
+					if (to !== from) {
+						var row = st.rows.splice(from, 1)[0];
+						st.rows.splice(to, 0, row);
+						selected = to;
+						commit();
+					}
+					renderRows();
+				}
+				document.addEventListener("pointermove", move);
+				document.addEventListener("pointerup", up);
+			});
+
 			rowsEl.appendChild(card);
 		});
 		$("addRow").style.display = st.rows.length >= 3 ? "none" : "";

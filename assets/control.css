@@ -101,3 +101,13 @@ input[type="text"]:focus { outline: 1px solid var(--accent); border-color: var(-
 	border: 1px solid var(--border); border-radius: 4px;
 	padding: 5px; font: inherit; font-size: 13px;
 }
+
+.card { position: relative; }
+.card.is-dragging { z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.card .handle {
+	flex: none; width: 22px; align-self: stretch;
+	display: flex; align-items: center; justify-content: center;
+	color: var(--muted); cursor: grab; touch-action: none; user-select: none;
+	font-size: 15px;
+}
+.card .handle:active { cursor: grabbing; }
