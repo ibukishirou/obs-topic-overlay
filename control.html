@@ -7,25 +7,33 @@
 	<link rel="stylesheet" href="assets/control.css">
 </head>
 <body>
-	<section class="sect">
-		<div class="row">
-			<input type="text" id="topic" placeholder="今の話題" autocomplete="off">
-			<button type="button" id="clear">消す</button>
-			<button type="button" id="toggle" aria-pressed="true">表示中</button>
-		</div>
-	</section>
+	<header>
+		<nav class="tabs" role="tablist" aria-label="表示切り替え">
+			<button type="button" class="tab is-on" id="tab-topic" aria-controls="pane-topic" data-tab="topic" role="tab" aria-selected="true">話題</button>
+			<button type="button" class="tab" id="tab-conf" aria-controls="pane-conf" data-tab="conf" role="tab" aria-selected="false">設定</button>
+		</nav>
+	</header>
 
-	<section class="sect">
+	<section class="tabpane is-on" id="pane-topic" role="tabpanel" aria-labelledby="tab-topic" data-pane="topic">
+		<div id="rows"></div>
+		<button type="button" id="addRow" class="addbtn">＋ 追加</button>
 		<div class="secttl">プリセット</div>
 		<div id="presets"></div>
-		<div class="row">
-			<button type="button" id="addPreset">今の話題を保存</button>
-		</div>
+		<button type="button" id="addPreset" class="addbtn">選択中の段の話題を保存</button>
 	</section>
 
-	<section class="sect">
-		<div class="secttl">見た目</div>
+	<section class="tabpane" id="pane-conf" role="tabpanel" aria-labelledby="tab-conf" data-pane="conf">
+		<div class="secttl">背景色</div>
+		<div class="field"><span class="flabel">1段目</span><input type="color" id="rowColor0" class="cplate" aria-label="1段目の背景色"></div>
+		<div class="field"><span class="flabel">2段目</span><input type="color" id="rowColor1" class="cplate" aria-label="2段目の背景色"></div>
+		<div class="field"><span class="flabel">3段目</span><input type="color" id="rowColor2" class="cplate" aria-label="3段目の背景色"></div>
+
+		<div class="secttl">見た目（全段共通）</div>
 		<div class="field"><span class="flabel">デザイン</span><span class="segset" role="group" aria-label="デザイン"><button type="button" class="seg" data-theme="candy">キャンディ</button><button type="button" class="seg" data-theme="cool">クール</button><button type="button" class="seg" data-theme="custom">カスタム</button></span></div>
+		<div id="customFields">
+			<div class="field"><span class="flabel">文字色</span><input type="color" id="textColor" class="cplate" aria-label="文字色"></div>
+			<div class="field"><span class="flabel">ラベル色</span><input type="color" id="labelColor" class="cplate" aria-label="ラベル色"></div>
+		</div>
 		<div class="field"><span class="flabel">フォント</span><select id="font" aria-label="フォント">
 			<option value="dela">Dela Gothic One</option>
 			<option value="zen-maru">Zen Maru Gothic</option>
@@ -35,15 +43,7 @@
 			<option value="reggae">Reggae One</option>
 			<option value="train">Train One</option>
 		</select></div>
-		<div class="field"><span class="flabel">ラベル</span><input type="text" id="label" autocomplete="off"></div>
 		<div class="field"><span class="flabel">文字サイズ</span><input type="range" id="fontSize" min="20" max="96" step="1"><span class="opval" id="fontSizeText"></span></div>
-		<div id="customFields">
-		<div class="field"><span class="flabel">文字色</span><input type="color" id="textColor" class="cplate"></div>
-		<div class="field"><span class="flabel">ラベル色</span><input type="color" id="labelColor" class="cplate"></div>
-		<div class="field"><span class="flabel">背景色</span><input type="color" id="bgColor" class="cplate"></div>
-		<div class="field"><span class="flabel">背景の不透明度</span><input type="range" id="bgOpacity" min="0" max="100" step="1"><span class="opval" id="bgOpacityText"></span></div>
-		<div class="field"><span class="flabel">角丸</span><input type="range" id="radius" min="0" max="48" step="1"><span class="opval" id="radiusText"></span></div>
-		</div>
 		<div class="field"><span class="flabel">揃え</span><span class="segset" role="group" aria-label="揃え"><button type="button" class="seg" data-align="left">左</button><button type="button" class="seg" data-align="center">中央</button><button type="button" class="seg" data-align="right">右</button></span></div>
 	</section>
 

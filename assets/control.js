@@ -1,9 +1,79 @@
 (function () {
 	var st = loadState();
 	var $ = function (id) { return document.getElementById(id); };
-	var topicEl = $("topic"), toggleEl = $("toggle"), presetsEl = $("presets");
+	var rowsEl = $("rows"), presetsEl = $("presets");
+	var selected = 0;
 
 	function commit() { saveState(st); }
+
+	// タブ
+	var tabs = document.querySelectorAll(".tab");
+	tabs.forEach(function (t) {
+		t.addEventListener("click", function () {
+			tabs.forEach(function (x) {
+				x.classList.toggle("is-on", x === t);
+				x.setAttribute("aria-selected", String(x === t));
+			});
+			document.querySelectorAll(".tabpane").forEach(function (p) {
+				p.classList.toggle("is-on", p.dataset.pane === t.dataset.tab);
+			});
+		});
+	});
+
+	function renderRows() {
+		rowsEl.innerHTML = "";
+		st.rows.forEach(function (row, i) {
+			var card = document.createElement("div");
+			card.className = "card" + (i === selected ? " is-selected" : "");
+
+			var r1 = document.createElement("div");
+			r1.className = "r1";
+			var label = document.createElement("input");
+			label.type = "text"; label.className = "label"; label.value = row.label;
+			label.placeholder = "ラベル"; label.autocomplete = "off";
+			label.setAttribute("aria-label", (i + 1) + "段目のラベル");
+			label.addEventListener("focus", function () { select(i); });
+			label.addEventListener("input", function () { row.label = label.value; commit(); });
+			var del = document.createElement("button");
+			del.type = "button"; del.className = "del"; del.textContent = "×";
+			del.setAttribute("aria-label", (i + 1) + "段目を削除");
+			del.addEventListener("click", function () {
+				st.rows.splice(i, 1);
+				if (!st.rows.length) st.rows = [{ label: "話題", topic: "" }];
+				if (selected >= st.rows.length) selected = st.rows.length - 1;
+				renderRows(); commit();
+			});
+			r1.appendChild(label); r1.appendChild(del);
+
+			var topic = document.createElement("input");
+			topic.type = "text"; topic.className = "topic"; topic.value = row.topic;
+			topic.placeholder = "今の話題"; topic.autocomplete = "off";
+			topic.setAttribute("aria-label", (i + 1) + "段目の話題");
+			topic.addEventListener("focus", function () { select(i); });
+			topic.addEventListener("input", function () { row.topic = topic.value; commit(); });
+
+			card.appendChild(r1); card.appendChild(topic);
+			rowsEl.appendChild(card);
+		});
+		$("addRow").style.display = st.rows.length >= 3 ? "none" : "";
+	}
+
+	function select(i) {
+		if (selected === i) return;
+		selected = i;
+		rowsEl.querySelectorAll(".card").forEach(function (c, j) {
+			c.classList.toggle("is-selected", j === selected);
+		});
+	}
+
+	$("addRow").addEventListener("click", function () {
+		if (st.rows.length >= 3) return;
+		st.rows.push({ label: "話題", topic: "" });
+		selected = st.rows.length - 1;
+		renderRows(); commit();
+		var inputs = rowsEl.querySelectorAll(".topic");
+		inputs[inputs.length - 1].focus();
+	});
 
 	function renderPresets() {
 		presetsEl.innerHTML = "";
@@ -13,8 +83,8 @@
 			var apply = document.createElement("button");
 			apply.type = "button"; apply.className = "apply"; apply.textContent = p;
 			apply.addEventListener("click", function () {
-				st.topic = p; st.visible = true;
-				topicEl.value = p; renderToggle(); commit();
+				st.rows[selected].topic = p;
+				renderRows(); commit();
 			});
 			var del = document.createElement("button");
 			del.type = "button"; del.className = "del"; del.textContent = "×";
@@ -27,43 +97,28 @@
 		});
 	}
 
-	function renderToggle() {
-		toggleEl.textContent = st.visible ? "表示中" : "非表示";
-		toggleEl.setAttribute("aria-pressed", String(st.visible));
-	}
-
-	topicEl.value = st.topic;
-	topicEl.addEventListener("input", function () { st.topic = topicEl.value; commit(); });
-	$("clear").addEventListener("click", function () {
-		st.topic = ""; topicEl.value = ""; commit(); topicEl.focus();
-	});
-	toggleEl.addEventListener("click", function () {
-		st.visible = !st.visible; renderToggle(); commit();
-	});
 	$("addPreset").addEventListener("click", function () {
-		var t = st.topic.trim();
+		var t = st.rows[selected].topic.trim();
 		if (!t || st.presets.indexOf(t) !== -1) return;
 		st.presets.push(t); renderPresets(); commit();
 	});
 
-	$("label").value = st.label;
-	$("label").addEventListener("input", function () { st.label = this.value; commit(); });
+	[0, 1, 2].forEach(function (i) {
+		var el = $("rowColor" + i);
+		el.value = st.style.rowColors[i];
+		el.addEventListener("input", function () { st.style.rowColors[i] = el.value; commit(); });
+	});
 
-	function bindRange(id, key, suffix) {
-		var el = $(id), text = $(id + "Text");
-		el.value = st.style[key];
-		text.textContent = st.style[key] + suffix;
-		el.addEventListener("input", function () {
-			st.style[key] = Number(el.value);
-			text.textContent = el.value + suffix;
-			commit();
-		});
-	}
-	bindRange("fontSize", "fontSize", "px");
-	bindRange("bgOpacity", "bgOpacity", "%");
-	bindRange("radius", "radius", "px");
+	var fontSizeEl = $("fontSize");
+	fontSizeEl.value = st.style.fontSize;
+	$("fontSizeText").textContent = st.style.fontSize + "px";
+	fontSizeEl.addEventListener("input", function () {
+		st.style.fontSize = Number(fontSizeEl.value);
+		$("fontSizeText").textContent = fontSizeEl.value + "px";
+		commit();
+	});
 
-	["textColor", "labelColor", "bgColor"].forEach(function (id) {
+	["textColor", "labelColor"].forEach(function (id) {
 		var el = $(id);
 		el.value = st.style[id];
 		el.addEventListener("input", function () { st.style[id] = el.value; commit(); });
@@ -89,5 +144,5 @@
 	$("font").value = st.style.font || "zen-maru";
 	$("font").addEventListener("change", function () { st.style.font = this.value; commit(); });
 
-	renderPresets(); renderToggle(); renderSegs(); renderTheme();
+	renderRows(); renderPresets(); renderSegs(); renderTheme();
 })();

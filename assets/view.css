@@ -3,49 +3,41 @@
 html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
 #wrap {
 	width: 100%; height: 100%;
-	display: flex; align-items: flex-start; justify-content: center;
+	display: flex; flex-direction: column; align-items: flex-start;
 	padding: 4% 6%;
 }
-#pill {
+.pill {
 	position: relative;
 	display: flex; align-items: baseline; gap: 0.45em;
 	max-width: 100%;
 	padding: 0.34em 0.75em;
 	line-height: 1.25;
-	opacity: 0;
-	transform: translateY(-8px);
-	transition: opacity 0.25s ease, transform 0.25s ease;
-}
-#pill.is-on { opacity: 1; transform: none; }
-#label { flex: none; white-space: nowrap; }
-#topic { overflow-wrap: anywhere; }
-
-/* キャンディ — subscriber-goal のキャンディ準拠 */
-#pill[data-theme="candy"] {
 	color: #fff;
-	background: color-mix(in srgb, #f2789f 95%, transparent);
+	border-radius: 0.55em;
+	animation: pill-in 0.25s ease;
+}
+@keyframes pill-in {
+	from { opacity: 0; transform: translateY(-8px); }
+	to { opacity: 1; transform: none; }
+}
+.pill .label { flex: none; white-space: nowrap; }
+.pill .topic { overflow-wrap: anywhere; }
+
+/* キャンディ — subscriber-goal のキャンディ準拠（背景色は段別設定） */
+.pill[data-theme="candy"] {
 	border: 0.09em solid rgba(255, 255, 255, 0.92);
-	border-radius: 0.55em;
-	box-shadow: 0 0 0.8em rgba(242, 120, 159, 0.75), inset 0 0 0.5em rgba(255, 255, 255, 0.35);
+	box-shadow: inset 0 0 0.5em rgba(255, 255, 255, 0.35);
 }
-#pill[data-theme="candy"] #label,
-#pill[data-theme="candy"] #topic { text-shadow: 0 0.05em 0 #b84a6e; }
+.pill[data-theme="candy"] .label,
+.pill[data-theme="candy"] .topic { text-shadow: 0 0.05em 0 rgba(0, 0, 0, 0.35); }
 
-/* クール — subscriber-goal のクール準拠 */
-#pill[data-theme="cool"] {
-	color: #fff;
-	background: #c41e3a;
-	box-shadow: 0 0.25em 0.7em rgba(196, 30, 58, 0.3);
-	border-radius: 0.55em;
+/* クール — 時計 my-clock-02 準拠（背景色は段別設定） */
+.pill[data-theme="cool"] {
 	padding-left: 0.95em;
 	overflow: hidden;
 }
-#pill[data-theme="cool"]::before {
+.pill[data-theme="cool"]::before {
 	content: ""; position: absolute; left: 0; top: 0; bottom: 0;
 	width: 0.18em; background: #fff;
 }
-#pill[data-theme="cool"] #label { color: rgba(255, 255, 255, 0.85); }
-
-/* カスタム */
-#pill[data-theme="custom"] {
-}
+.pill[data-theme="cool"] .label { color: rgba(255, 255, 255, 0.85); }
