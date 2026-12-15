@@ -33,11 +33,11 @@
 		<div class="field"><span class="flabel">3段目</span><input type="color" id="rowColor2" class="cplate" aria-label="3段目の背景色"></div>
 
 		<div class="secttl">見た目（全段共通）</div>
-		<div class="field"><span class="flabel">デザイン</span><span class="segset" role="group" aria-label="デザイン"><button type="button" class="seg" data-theme="candy">キャンディ</button><button type="button" class="seg" data-theme="cool">クール</button><button type="button" class="seg" data-theme="custom">カスタム</button></span></div>
-		<div id="customFields">
-			<div class="field"><span class="flabel">文字色</span><input type="color" id="textColor" class="cplate" aria-label="文字色"></div>
-			<div class="field"><span class="flabel">ラベル色</span><input type="color" id="labelColor" class="cplate" aria-label="ラベル色"></div>
-		</div>
+		<div class="field"><span class="flabel">デザイン</span><select id="theme" aria-label="デザイン">
+			<option value="framed">枠あり</option>
+			<option value="frameless">枠なし</option>
+			<option value="glass">ガラス</option>
+		</select></div>
 		<div class="field"><span class="flabel">フォント</span><select id="font" aria-label="フォント">
 			<option value="dela">Dela Gothic One</option>
 			<option value="zen-maru">Zen Maru Gothic</option>

@@ -3,6 +3,7 @@
 	var $ = function (id) { return document.getElementById(id); };
 	var rowsEl = $("rows"), presetsEl = $("presets");
 	var confirming = -1; // 削除確認中の段
+	var fixedComments = loadFixedComments();
 	var selected = 0;
 	// 入力中の下書き。反映ボタンで st.rows に確定するまで view には出さない
 	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
@@ -214,12 +215,6 @@
 		commit();
 	});
 
-	["textColor", "labelColor"].forEach(function (id) {
-		var el = $(id);
-		el.value = st.style[id];
-		el.addEventListener("input", function () { st.style[id] = el.value; commit(); });
-	});
-
 	var segs = document.querySelectorAll(".seg[data-align]");
 	function renderSegs() {
 		segs.forEach(function (b) { b.classList.toggle("is-on", b.dataset.align === st.style.align); });
@@ -228,14 +223,8 @@
 		b.addEventListener("click", function () { st.style.align = b.dataset.align; renderSegs(); commit(); });
 	});
 
-	var themeSegs = document.querySelectorAll(".seg[data-theme]");
-	function renderTheme() {
-		themeSegs.forEach(function (b) { b.classList.toggle("is-on", b.dataset.theme === st.style.theme); });
-		$("customFields").style.display = st.style.theme === "custom" ? "" : "none";
-	}
-	themeSegs.forEach(function (b) {
-		b.addEventListener("click", function () { st.style.theme = b.dataset.theme; renderTheme(); commit(); });
-	});
+	$("theme").value = st.style.theme;
+	$("theme").addEventListener("change", function () { st.style.theme = this.value; commit(); });
 
 	$("font").value = st.style.font || "zen-maru";
 	$("font").addEventListener("change", function () { st.style.font = this.value; commit(); });
@@ -243,15 +232,15 @@
 	function renderFixed() {
 		var el = $("fixedComments");
 		el.innerHTML = "";
-		st.fixedComments.forEach(function (text, i) {
+		fixedComments.forEach(function (text, i) {
 			var wrap = document.createElement("div");
 			wrap.className = "fixed";
 			var ta = document.createElement("textarea");
 			ta.value = text; ta.rows = 1; ta.autocomplete = "off";
 			ta.setAttribute("aria-label", "固定コメント" + (i + 1));
 			ta.addEventListener("input", function () {
-				st.fixedComments[i] = ta.value;
-				fit(ta); commit();
+				fixedComments[i] = ta.value;
+				fit(ta); saveFixedComments(fixedComments);
 			});
 			requestAnimationFrame(function () { fit(ta); });
 			var copy = document.createElement("button");
@@ -271,8 +260,8 @@
 			del.type = "button"; del.className = "del"; del.textContent = "×";
 			del.setAttribute("aria-label", "固定コメント" + (i + 1) + "を削除");
 			del.addEventListener("click", function () {
-				st.fixedComments.splice(i, 1);
-				renderFixed(); commit();
+				fixedComments.splice(i, 1);
+				renderFixed(); saveFixedComments(fixedComments);
 			});
 			wrap.appendChild(ta); wrap.appendChild(copy); wrap.appendChild(del);
 			el.appendChild(wrap);
@@ -284,11 +273,11 @@
 		ta.blur();
 	}
 	$("addFixed").addEventListener("click", function () {
-		st.fixedComments.push("");
-		renderFixed(); commit();
+		fixedComments.push("");
+		renderFixed(); saveFixedComments(fixedComments);
 		var tas = $("fixedComments").querySelectorAll("textarea");
 		tas[tas.length - 1].focus();
 	});
 
-	renderRows(); renderPresets(); renderFixed(); renderSegs(); renderTheme();
+	renderRows(); renderPresets(); renderFixed(); renderSegs();
 })();

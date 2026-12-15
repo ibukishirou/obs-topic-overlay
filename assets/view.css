@@ -23,21 +23,31 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: transparen
 .pill .label { flex: none; white-space: nowrap; }
 .pill .topic { overflow-wrap: anywhere; white-space: pre-line; }
 
-/* キャンディ — subscriber-goal のキャンディ準拠（背景色は段別設定） */
-.pill[data-theme="candy"] {
+/* 枠あり（旧キャンディ、背景色は段別設定） */
+.pill[data-theme="framed"] {
 	border: 0.09em solid rgba(255, 255, 255, 0.92);
 	box-shadow: inset 0 0 0.5em rgba(255, 255, 255, 0.35);
 }
-.pill[data-theme="candy"] .label,
-.pill[data-theme="candy"] .topic { text-shadow: 0 0.05em 0 rgba(0, 0, 0, 0.35); }
+.pill[data-theme="framed"] .label,
+.pill[data-theme="framed"] .topic { text-shadow: 0 0.05em 0 rgba(0, 0, 0, 0.35); }
 
-/* クール — 時計 my-clock-02 準拠（背景色は段別設定） */
-.pill[data-theme="cool"] {
+/* 枠なし（旧クール、背景色は段別設定） */
+.pill[data-theme="frameless"] {
 	padding-left: 0.95em;
 	overflow: hidden;
 }
-.pill[data-theme="cool"]::before {
+.pill[data-theme="frameless"]::before {
 	content: ""; position: absolute; left: 0; top: 0; bottom: 0;
 	width: 0.18em; background: #fff;
 }
-.pill[data-theme="cool"] .label { color: rgba(255, 255, 255, 0.85); }
+.pill[data-theme="frameless"] .label { color: rgba(255, 255, 255, 0.85); }
+
+/* ガラス — わんコメglass準拠（段別色を不透明度98%＋ぼかし） */
+.pill[data-theme="glass"] {
+	border: 1px solid rgba(255, 255, 255, 0.38);
+	border-radius: 0.8em;
+	backdrop-filter: blur(14px) saturate(150%);
+	-webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+.pill[data-theme="glass"] .label,
+.pill[data-theme="glass"] .topic { text-shadow: 0 0.05em 0.2em rgba(0, 0, 0, 0.4); }

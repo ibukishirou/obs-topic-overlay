@@ -1,11 +1,11 @@
 var STORE_KEY = "topic-overlay.v1";
+var FIXED_KEY = "topic-overlay.fixed.v1"; // 固定コメントはviewに影響しないよう別キー
 var ROW_COLORS = ["#c41e3a", "#111111", "#e07b1f"];
 var DEFAULT_STATE = {
 	rows: [{ label: "話題", topic: "" }],
 	presets: ["おはよう挨拶募集中", "初見さん質問タイム"],
-	fixedComments: [],
 	style: {
-		theme: "cool",
+		theme: "frameless",
 		font: "zen-maru",
 		fontSize: 44,
 		align: "left",
@@ -31,12 +31,13 @@ function loadState() {
 				if (saved.style) saved.style.align = "left";
 			}
 			if (Array.isArray(saved.presets)) st.presets = saved.presets.slice();
-			if (Array.isArray(saved.fixedComments)) st.fixedComments = saved.fixedComments.map(String);
 			if (saved.style) {
 				for (var s in saved.style) {
 					if (s in st.style) st.style[s] = saved.style[s];
 				}
 			}
+			if (st.style.theme === "candy") st.style.theme = "framed";
+			else if (st.style.theme !== "framed" && st.style.theme !== "glass") st.style.theme = "frameless";
 			if (!Array.isArray(st.style.rowColors)) st.style.rowColors = ROW_COLORS.slice();
 			while (st.style.rowColors.length < 3) st.style.rowColors.push(ROW_COLORS[st.style.rowColors.length]);
 		}
@@ -45,4 +46,24 @@ function loadState() {
 }
 function saveState(st) {
 	try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) { /* ignore */ }
+}
+
+function loadFixedComments() {
+	try {
+		var raw = localStorage.getItem(FIXED_KEY);
+		if (raw) {
+			var arr = JSON.parse(raw);
+			if (Array.isArray(arr)) return arr.map(String);
+		}
+		// 旧形式（本体state内）からの移行
+		var main = localStorage.getItem(STORE_KEY);
+		if (main) {
+			var saved = JSON.parse(main);
+			if (Array.isArray(saved.fixedComments)) return saved.fixedComments.map(String);
+		}
+	} catch (e) { /* noop */ }
+	return [];
+}
+function saveFixedComments(list) {
+	try { localStorage.setItem(FIXED_KEY, JSON.stringify(list)); } catch (e) { /* noop */ }
 }

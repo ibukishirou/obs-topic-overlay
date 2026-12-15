@@ -17,6 +17,13 @@
 		return "0 0.25em 0.7em rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + ",0.3)";
 	}
 
+	function hexToRgba(hex, alpha) {
+		var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+		if (!m) return hex;
+		var n = parseInt(m[1], 16);
+		return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + alpha + ")";
+	}
+
 	function render() {
 		var st = loadState();
 		var s = st.style;
@@ -29,19 +36,17 @@
 			if (!row.topic.trim()) return;
 			var pill = document.createElement("div");
 			pill.className = "pill";
-			pill.dataset.theme = s.theme || "cool";
+			pill.dataset.theme = s.theme || "frameless";
 			pill.style.fontFamily = f[0] + ", 'Yu Gothic UI', sans-serif";
 			pill.style.fontWeight = f[1];
 			pill.style.fontSize = size + "px";
 			var bg = s.rowColors[i] || ROW_COLORS[i] || ROW_COLORS[0];
-			pill.style.background = bg;
-			if (s.theme === "cool") pill.style.boxShadow = shadowFor(bg);
-			if (s.theme === "custom") pill.style.color = s.textColor;
+			pill.style.background = s.theme === "glass" ? hexToRgba(bg, 0.98) : bg;
+			if (s.theme === "frameless") pill.style.boxShadow = shadowFor(bg);
 			if (row.label) {
 				var label = document.createElement("span");
 				label.className = "label";
 				label.textContent = row.label;
-				if (s.theme === "custom") label.style.color = s.labelColor;
 				pill.appendChild(label);
 			}
 			var topic = document.createElement("span");
