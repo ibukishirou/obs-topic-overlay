@@ -258,7 +258,8 @@
 			});
 			requestAnimationFrame(function () { fit(ta); });
 			var copy = document.createElement("button");
-			copy.type = "button"; copy.className = "copy"; copy.textContent = "コピー";
+			copy.type = "button"; copy.className = "copy"; copy.setAttribute("aria-label", "コピー");
+			copy.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>';
 			copy.addEventListener("click", function () {
 				var done = function () {
 					copy.classList.add("is-copied");

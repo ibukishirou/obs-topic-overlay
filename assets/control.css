@@ -132,7 +132,8 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 .fixed { display: flex; gap: 6px; margin-bottom: 6px; align-items: stretch; }
 .fixed textarea { flex: 1; min-width: 0; resize: none; overflow: hidden; line-height: 1.4; }
 .fixed .copy {
-	flex: none; padding: 0 14px; background: var(--field-hi);
+	flex: none; width: 38px; display: flex; align-items: center; justify-content: center;
+	background: var(--field-hi);
 	color: var(--text); border: 1px solid var(--border);
 	border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer;
 	transition: background .2s;
@@ -143,3 +144,5 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 	border: 1px solid var(--border); border-radius: 6px; font-size: 15px; cursor: pointer;
 }
 .fixed .del:hover { color: var(--text); }
+
+.fixed .copy svg { width: 18px; height: 18px; }
