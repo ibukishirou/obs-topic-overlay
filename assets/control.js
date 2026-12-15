@@ -4,6 +4,7 @@
 	var rowsEl = $("rows"), presetsEl = $("presets");
 	var confirming = -1; // 削除確認中の段
 	var fixedComments = loadFixedComments();
+	var confirmingFixed = -1; // 削除確認中の固定コメント
 	var selected = 0;
 	// 入力中の下書き。反映ボタンで st.rows に確定するまで view には出さない
 	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
@@ -247,6 +248,29 @@
 		var el = $("fixedComments");
 		el.innerHTML = "";
 		fixedComments.forEach(function (text, i) {
+			if (i === confirmingFixed) {
+				var card = document.createElement("div");
+				card.className = "card";
+				var confirm = document.createElement("div");
+				confirm.className = "confirm";
+				var ok = document.createElement("button");
+				ok.type = "button"; ok.className = "ok"; ok.textContent = "削除を確定";
+				ok.addEventListener("click", function () {
+					fixedComments.splice(i, 1);
+					confirmingFixed = -1;
+					renderFixed(); saveFixedComments(fixedComments);
+				});
+				var cancel = document.createElement("button");
+				cancel.type = "button"; cancel.className = "cancel"; cancel.textContent = "元に戻す";
+				cancel.addEventListener("click", function () {
+					confirmingFixed = -1;
+					renderFixed();
+				});
+				confirm.appendChild(ok); confirm.appendChild(cancel);
+				card.appendChild(confirm);
+				el.appendChild(card);
+				return;
+			}
 			var wrap = document.createElement("div");
 			wrap.className = "fixed";
 			var ta = document.createElement("textarea");
@@ -275,8 +299,8 @@
 			del.type = "button"; del.className = "del"; del.textContent = "×";
 			del.setAttribute("aria-label", "固定コメント" + (i + 1) + "を削除");
 			del.addEventListener("click", function () {
-				fixedComments.splice(i, 1);
-				renderFixed(); saveFixedComments(fixedComments);
+				confirmingFixed = i;
+				renderFixed();
 			});
 			wrap.appendChild(ta); wrap.appendChild(copy); wrap.appendChild(del);
 			el.appendChild(wrap);
