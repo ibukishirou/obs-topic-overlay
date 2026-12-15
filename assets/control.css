@@ -54,7 +54,7 @@ input[type="text"], textarea {
 	min-width: 0;
 }
 input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
-.card .label { width: 110px; flex: none; }
+.card .label { flex: 1; min-width: 0; }
 .card .topic { width: 100%; }
 .card .del {
 	flex: none; width: 34px;
@@ -121,3 +121,25 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 	font-weight: 700; cursor: pointer;
 }
 .applybtn:disabled { opacity: .35; cursor: default; }
+
+.card .confirm { display: flex; gap: 6px; }
+.card .confirm button {
+	flex: 1; padding: 9px; border-radius: 6px;
+	font: inherit; font-size: 13px; cursor: pointer;
+}
+.card .confirm .ok { background: #c41e3a; color: #fff; border: none; font-weight: 700; }
+.card .confirm .cancel { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.fixed { display: flex; gap: 6px; margin-bottom: 6px; align-items: stretch; }
+.fixed textarea { flex: 1; min-width: 0; resize: none; overflow: hidden; line-height: 1.4; }
+.fixed .copy {
+	flex: none; padding: 0 14px; background: var(--field-hi);
+	color: var(--text); border: 1px solid var(--border);
+	border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer;
+	transition: background .2s;
+}
+.fixed .copy.is-copied { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+.fixed .del {
+	flex: none; width: 34px; background: transparent; color: var(--muted);
+	border: 1px solid var(--border); border-radius: 6px; font-size: 15px; cursor: pointer;
+}
+.fixed .del:hover { color: var(--text); }

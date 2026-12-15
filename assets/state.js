@@ -3,6 +3,7 @@ var ROW_COLORS = ["#c41e3a", "#111111", "#e07b1f"];
 var DEFAULT_STATE = {
 	rows: [{ label: "話題", topic: "" }],
 	presets: ["おはよう挨拶募集中", "初見さん質問タイム"],
+	fixedComments: [],
 	style: {
 		theme: "cool",
 		font: "zen-maru",
@@ -30,6 +31,7 @@ function loadState() {
 				if (saved.style) saved.style.align = "left";
 			}
 			if (Array.isArray(saved.presets)) st.presets = saved.presets.slice();
+			if (Array.isArray(saved.fixedComments)) st.fixedComments = saved.fixedComments.map(String);
 			if (saved.style) {
 				for (var s in saved.style) {
 					if (s in st.style) st.style[s] = saved.style[s];

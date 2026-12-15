@@ -2,6 +2,7 @@
 	var st = loadState();
 	var $ = function (id) { return document.getElementById(id); };
 	var rowsEl = $("rows"), presetsEl = $("presets");
+	var confirming = -1; // 削除確認中の段
 	var selected = 0;
 	// 入力中の下書き。反映ボタンで st.rows に確定するまで view には出さない
 	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
@@ -37,6 +38,31 @@
 			var card = document.createElement("div");
 			card.className = "card" + (i === selected ? " is-selected" : "");
 
+			if (i === confirming) {
+				var confirm = document.createElement("div");
+				confirm.className = "confirm";
+				var ok = document.createElement("button");
+				ok.type = "button"; ok.className = "ok"; ok.textContent = "削除を確定";
+				ok.addEventListener("click", function () {
+					st.rows.splice(i, 1);
+					if (!st.rows.length) st.rows = [{ label: "話題", topic: "" }];
+					syncDrafts();
+					if (selected >= st.rows.length) selected = st.rows.length - 1;
+					confirming = -1;
+					renderRows(); commit();
+				});
+				var cancel = document.createElement("button");
+				cancel.type = "button"; cancel.className = "cancel"; cancel.textContent = "元に戻す";
+				cancel.addEventListener("click", function () {
+					confirming = -1;
+					renderRows();
+				});
+				confirm.appendChild(ok); confirm.appendChild(cancel);
+				card.appendChild(confirm);
+				rowsEl.appendChild(card);
+				return;
+			}
+
 			var r1 = document.createElement("div");
 			r1.className = "r1";
 			var handle = document.createElement("span");
@@ -53,11 +79,8 @@
 			del.type = "button"; del.className = "del"; del.textContent = "×";
 			del.setAttribute("aria-label", (i + 1) + "段目を削除");
 			del.addEventListener("click", function () {
-				st.rows.splice(i, 1);
-				if (!st.rows.length) st.rows = [{ label: "話題", topic: "" }];
-				syncDrafts();
-				if (selected >= st.rows.length) selected = st.rows.length - 1;
-				renderRows(); commit();
+				confirming = i;
+				renderRows();
 			});
 			r1.appendChild(label); r1.appendChild(del);
 
@@ -217,5 +240,55 @@
 	$("font").value = st.style.font || "zen-maru";
 	$("font").addEventListener("change", function () { st.style.font = this.value; commit(); });
 
-	renderRows(); renderPresets(); renderSegs(); renderTheme();
+	function renderFixed() {
+		var el = $("fixedComments");
+		el.innerHTML = "";
+		st.fixedComments.forEach(function (text, i) {
+			var wrap = document.createElement("div");
+			wrap.className = "fixed";
+			var ta = document.createElement("textarea");
+			ta.value = text; ta.rows = 1; ta.autocomplete = "off";
+			ta.setAttribute("aria-label", "固定コメント" + (i + 1));
+			ta.addEventListener("input", function () {
+				st.fixedComments[i] = ta.value;
+				fit(ta); commit();
+			});
+			requestAnimationFrame(function () { fit(ta); });
+			var copy = document.createElement("button");
+			copy.type = "button"; copy.className = "copy"; copy.textContent = "コピー";
+			copy.addEventListener("click", function () {
+				var done = function () {
+					copy.classList.add("is-copied");
+					setTimeout(function () { copy.classList.remove("is-copied"); }, 1200);
+				};
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(ta.value).then(done, function () { fallbackCopy(ta, done); });
+				} else {
+					fallbackCopy(ta, done);
+				}
+			});
+			var del = document.createElement("button");
+			del.type = "button"; del.className = "del"; del.textContent = "×";
+			del.setAttribute("aria-label", "固定コメント" + (i + 1) + "を削除");
+			del.addEventListener("click", function () {
+				st.fixedComments.splice(i, 1);
+				renderFixed(); commit();
+			});
+			wrap.appendChild(ta); wrap.appendChild(copy); wrap.appendChild(del);
+			el.appendChild(wrap);
+		});
+	}
+	function fallbackCopy(ta, done) {
+		ta.select();
+		try { document.execCommand("copy"); done(); } catch (e) { /* noop */ }
+		ta.blur();
+	}
+	$("addFixed").addEventListener("click", function () {
+		st.fixedComments.push("");
+		renderFixed(); commit();
+		var tas = $("fixedComments").querySelectorAll("textarea");
+		tas[tas.length - 1].focus();
+	});
+
+	renderRows(); renderPresets(); renderFixed(); renderSegs(); renderTheme();
 })();
