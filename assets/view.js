@@ -24,6 +24,30 @@
 		return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + alpha + ")";
 	}
 
+	// 光: カードを上から順に1枚ずつ、左から右へ光が走る
+	var SHINE_MS = 2000, SHINE_GAP_MS = 2000;
+	var shineTimer = null, shineGen = 0;
+	function startShine(shines) {
+		var gen = ++shineGen;
+		if (shineTimer) { clearTimeout(shineTimer); shineTimer = null; }
+		if (!shines.length) return;
+		var idx = 0;
+		(function step() {
+			if (gen !== shineGen) return;
+			if (idx >= shines.length) {
+				idx = 0;
+				shineTimer = setTimeout(step, SHINE_GAP_MS);
+				return;
+			}
+			shines[idx++].animate(
+				[{ transform: "translateX(-160%) skewX(-12deg)" },
+				 { transform: "translateX(340%) skewX(-12deg)" }],
+				{ duration: SHINE_MS, easing: "ease-in-out" }
+			);
+			shineTimer = setTimeout(step, SHINE_MS);
+		})();
+	}
+
 	function render() {
 		var st = loadState();
 		var s = st.style;
@@ -32,6 +56,7 @@
 		wrap.style.alignItems = s.align === "right" ? "flex-end" : s.align === "center" ? "center" : "flex-start";
 		wrap.style.gap = (size * 0.28) + "px";
 		wrap.innerHTML = "";
+		var shines = [];
 		st.rows.forEach(function (row, i) {
 			if (!row.topic.trim()) return;
 			var pill = document.createElement("div");
@@ -53,8 +78,15 @@
 			topic.className = "topic";
 			topic.textContent = row.topic;
 			pill.appendChild(topic);
+			if (s.shine !== false) {
+				var sh = document.createElement("div");
+				sh.className = "shine";
+				pill.appendChild(sh);
+				shines.push(sh);
+			}
 			wrap.appendChild(pill);
 		});
+		startShine(shines);
 	}
 
 	window.addEventListener("storage", function (ev) {

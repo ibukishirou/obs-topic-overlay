@@ -8,6 +8,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: transparen
 }
 .pill {
 	position: relative;
+	overflow: hidden;
 	display: flex; align-items: baseline; gap: 0.45em;
 	max-width: 100%;
 	padding: 0.34em 0.75em;
@@ -51,3 +52,11 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: transparen
 }
 .pill[data-theme="glass"] .label,
 .pill[data-theme="glass"] .topic { text-shadow: 0 0.05em 0.2em rgba(0, 0, 0, 0.4); }
+
+
+.pill .shine {
+	position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+	pointer-events: none;
+	background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.12) 35%, rgba(255,255,255,0.40) 50%, rgba(255,255,255,0.12) 65%, transparent 100%);
+	transform: translateX(-160%) skewX(-12deg);
+}

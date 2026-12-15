@@ -223,6 +223,20 @@
 		b.addEventListener("click", function () { st.style.align = b.dataset.align; renderSegs(); commit(); });
 	});
 
+	var shineSegs = document.querySelectorAll(".seg[data-shine]");
+	function renderShine() {
+		shineSegs.forEach(function (b) {
+			b.classList.toggle("is-on", (b.dataset.shine === "on") === (st.style.shine !== false));
+		});
+	}
+	shineSegs.forEach(function (b) {
+		b.addEventListener("click", function () {
+			st.style.shine = b.dataset.shine === "on";
+			renderShine(); commit();
+		});
+	});
+	renderShine();
+
 	$("theme").value = st.style.theme;
 	$("theme").addEventListener("change", function () { st.style.theme = this.value; commit(); });
 

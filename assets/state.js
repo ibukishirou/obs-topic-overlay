@@ -11,7 +11,8 @@ var DEFAULT_STATE = {
 		align: "left",
 		rowColors: ROW_COLORS.slice(),
 		textColor: "#ffffff",
-		labelColor: "#ffd166"
+		labelColor: "#ffd166",
+		shine: true
 	}
 };
 function loadState() {
