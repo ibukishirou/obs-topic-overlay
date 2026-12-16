@@ -1,4 +1,6 @@
 (function () {
+	var EYE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+	var EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 0 0-5 5c0 .65.13 1.26.36 1.83l2.7-2.7A2.98 2.98 0 0 1 9 12a3 3 0 0 1 3-3c.26 0 .51.04.75.1l2.7-2.7A4.97 4.97 0 0 0 12 7zM19.82 5.18l-2.12 2.12A10.9 10.9 0 0 0 12 4.5c-1.4 0-2.76.24-4.02.7L5.86 3.08 4.44 4.5l15.38 15.38 1.42-1.42-2.12-2.12c.46-1.26.7-2.62.7-4.02 0-1.4-.24-2.76-.7-4.02l2.12-2.12zM12 19.5c1.4 0 2.76-.24 4.02-.7l-2.7-2.7A4.97 4.97 0 0 1 12 17c-2.76 0-5-2.24-5-5 0-.46.07-.9.18-1.32L4.48 13.38c1.9 3.63 5.7 6.12 7.52 6.12z"/></svg>';
 	var st = loadState();
 	var $ = function (id) { return document.getElementById(id); };
 	var rowsEl = $("rows"), presetsEl = $("presets");
@@ -7,13 +9,13 @@
 	var confirmingFixed = -1; // 削除確認中の固定コメント
 	var selected = 0;
 	// 入力中の下書き。反映ボタンで st.rows に確定するまで view には出さない
-	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
+	var drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic, hidden: !!r.hidden }; });
 	function syncDrafts() {
-		drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic }; });
+		drafts = st.rows.map(function (r) { return { label: r.label, topic: r.topic, hidden: !!r.hidden }; });
 	}
 	function isDirty() {
 		return drafts.some(function (d, i) {
-			return !st.rows[i] || d.label !== st.rows[i].label || d.topic !== st.rows[i].topic;
+			return !st.rows[i] || d.label !== st.rows[i].label || d.topic !== st.rows[i].topic || !!d.hidden !== !!st.rows[i].hidden;
 		});
 	}
 	function renderApply() { $("applyRows").disabled = !isDirty(); }
@@ -38,7 +40,7 @@
 		rowsEl.innerHTML = "";
 		st.rows.forEach(function (row, i) {
 			var card = document.createElement("div");
-			card.className = "card" + (i === selected ? " is-selected" : "");
+			card.className = "card" + (i === selected ? " is-selected" : "") + (drafts[i] && drafts[i].hidden ? " is-hidden" : "");
 
 			if (i === confirming) {
 				var confirm = document.createElement("div");
@@ -84,7 +86,22 @@
 				confirming = i;
 				renderRows();
 			});
-			r1.appendChild(label); r1.appendChild(del);
+			r1.appendChild(label);
+			if (drafts[i].hidden) {
+				var badge = document.createElement("span");
+				badge.className = "hidden-badge"; badge.textContent = "非表示中";
+				r1.appendChild(badge);
+			}
+			var eye = document.createElement("button");
+			eye.type = "button";
+			eye.className = "eye" + (drafts[i].hidden ? " is-off" : "");
+			eye.setAttribute("aria-label", (i + 1) + "段目を" + (drafts[i].hidden ? "表示" : "非表示"));
+			eye.innerHTML = drafts[i].hidden ? EYE_OFF_SVG : EYE_SVG;
+			eye.addEventListener("click", function () {
+				drafts[i].hidden = !drafts[i].hidden;
+				renderRows();
+			});
+			r1.appendChild(eye); r1.appendChild(del);
 
 			var topic = document.createElement("textarea");
 			topic.className = "topic"; topic.value = drafts[i].topic; topic.rows = 1;
@@ -158,7 +175,7 @@
 	}
 
 	$("applyRows").addEventListener("click", function () {
-		st.rows = drafts.map(function (d) { return { label: d.label, topic: d.topic }; });
+		st.rows = drafts.map(function (d) { return { label: d.label, topic: d.topic, hidden: !!d.hidden }; });
 		commit(); renderApply();
 	});
 

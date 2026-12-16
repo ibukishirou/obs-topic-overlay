@@ -23,7 +23,7 @@ function loadState() {
 			var saved = JSON.parse(raw);
 			if (Array.isArray(saved.rows)) {
 				st.rows = saved.rows.slice(0, 3).map(function (r) {
-					return { label: String(r.label || ""), topic: String(r.topic || "") };
+					return { label: String(r.label || ""), topic: String(r.topic || ""), hidden: !!r.hidden };
 				});
 				if (!st.rows.length) st.rows = [{ label: "話題", topic: "" }];
 			} else if ("topic" in saved || "label" in saved) {

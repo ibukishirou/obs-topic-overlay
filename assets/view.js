@@ -58,7 +58,7 @@
 		wrap.innerHTML = "";
 		var shines = [];
 		st.rows.forEach(function (row, i) {
-			if (!row.topic.trim()) return;
+			if (row.hidden || !row.topic.trim()) return;
 			var pill = document.createElement("div");
 			pill.className = "pill";
 			pill.dataset.theme = s.theme || "frameless";
