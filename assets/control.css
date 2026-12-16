@@ -163,3 +163,29 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 .card .eye:hover { color: var(--text); }
 .card .eye.is-off { color: var(--accent); border-color: var(--accent); }
 .card .eye svg { width: 18px; height: 18px; }
+
+.secttl.big { font-size: 15px; font-weight: 700; color: var(--text); margin: 18px 0 8px; }
+.secttl.big:first-child { margin-top: 2px; }
+.presetrow { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.presetrow .flabel { padding-top: 6px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presetbtn {
+	display: inline-flex; align-items: center;
+	background: var(--field-hi); color: var(--text);
+	border: 1px solid var(--border); border-radius: 6px;
+	padding: 6px 10px; cursor: pointer;
+}
+.presetbtn.is-on { border-color: var(--accent); }
+.presetbtn .dots { display: inline-flex; gap: 3px; }
+.presetbtn .dots i {
+	width: 12px; height: 12px; border-radius: 50%; display: block;
+	border: 1px solid rgba(255,255,255,.25);
+}
+.reset {
+	flex: none; width: 34px; height: 28px;
+	display: flex; align-items: center; justify-content: center;
+	background: transparent; color: var(--muted);
+	border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+}
+.reset:hover { color: var(--text); }
+.reset svg { width: 16px; height: 16px; }

@@ -218,11 +218,42 @@
 		st.presets.push(t); renderPresets(); commit();
 	});
 
+	var RESET_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08a6 6 0 1 1-1.41-6.24L13 11h7V4z"/></svg>';
+	function currentPreset() {
+		return COLOR_PRESETS.filter(function (p) { return p.id === st.style.preset; })[0] || COLOR_PRESETS[0];
+	}
+	function renderColors() {
+		[0, 1, 2].forEach(function (i) { $("rowColor" + i).value = st.style.rowColors[i]; });
+		presetsColorEl.querySelectorAll(".presetbtn").forEach(function (b) {
+			b.classList.toggle("is-on", b.dataset.preset === st.style.preset);
+		});
+	}
+	var presetsColorEl = $("colorPresets");
+	COLOR_PRESETS.forEach(function (p) {
+		var b = document.createElement("button");
+		b.type = "button"; b.className = "presetbtn"; b.dataset.preset = p.id;
+		b.title = p.name; b.setAttribute("aria-label", "背景色プリセット " + p.name);
+		b.innerHTML = '<span class="dots">' + p.colors.map(function (col) {
+			return '<i style="background:' + col + '"></i>';
+		}).join("") + "</span>";
+		b.addEventListener("click", function () {
+			st.style.preset = p.id;
+			st.style.rowColors = p.colors.slice();
+			renderColors(); commit();
+		});
+		presetsColorEl.appendChild(b);
+	});
 	[0, 1, 2].forEach(function (i) {
 		var el = $("rowColor" + i);
-		el.value = st.style.rowColors[i];
 		el.addEventListener("input", function () { st.style.rowColors[i] = el.value; commit(); });
+		var reset = $("rowReset" + i);
+		reset.innerHTML = RESET_SVG;
+		reset.addEventListener("click", function () {
+			st.style.rowColors[i] = currentPreset().colors[i];
+			renderColors(); commit();
+		});
 	});
+	renderColors();
 
 	var fontSizeEl = $("fontSize");
 	fontSizeEl.value = st.style.fontSize;

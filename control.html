@@ -27,16 +27,17 @@
 	</section>
 
 	<section class="tabpane" id="pane-conf" role="tabpanel" aria-labelledby="tab-conf" data-pane="conf">
-		<div class="secttl">背景色</div>
-		<div class="field"><span class="flabel">1段目</span><input type="color" id="rowColor0" class="cplate" aria-label="1段目の背景色"></div>
-		<div class="field"><span class="flabel">2段目</span><input type="color" id="rowColor1" class="cplate" aria-label="2段目の背景色"></div>
-		<div class="field"><span class="flabel">3段目</span><input type="color" id="rowColor2" class="cplate" aria-label="3段目の背景色"></div>
+		<div class="secttl big">背景</div>
+		<div class="presetrow"><span class="flabel">プリセット</span><div class="presets" id="colorPresets"></div></div>
+		<div class="field"><span class="flabel">1段目</span><input type="color" id="rowColor0" class="cplate" aria-label="1段目の背景色"><button type="button" class="reset" id="rowReset0" aria-label="1段目の背景色をプリセットに戻す" title="プリセットに戻す"></button></div>
+		<div class="field"><span class="flabel">2段目</span><input type="color" id="rowColor1" class="cplate" aria-label="2段目の背景色"><button type="button" class="reset" id="rowReset1" aria-label="2段目の背景色をプリセットに戻す" title="プリセットに戻す"></button></div>
+		<div class="field"><span class="flabel">3段目</span><input type="color" id="rowColor2" class="cplate" aria-label="3段目の背景色"><button type="button" class="reset" id="rowReset2" aria-label="3段目の背景色をプリセットに戻す" title="プリセットに戻す"></button></div>
 
-		<div class="secttl">見た目（全段共通）</div>
+		<div class="secttl big">共通設定</div>
 		<div class="field"><span class="flabel">デザイン</span><select id="theme" aria-label="デザイン">
-			<option value="framed">枠あり</option>
-			<option value="frameless">枠なし</option>
-			<option value="glass">ガラス</option>
+			<option value="framed">フチあり</option>
+			<option value="frameless">左縦線</option>
+			<option value="glass">フチなし</option>
 		</select></div>
 		<div class="field"><span class="flabel">光</span><span class="segset" role="group" aria-label="光"><button type="button" class="seg" data-shine="on">ON</button><button type="button" class="seg" data-shine="off">OFF</button></span></div>
 		<div class="field"><span class="flabel">フォント</span><select id="font" aria-label="フォント">

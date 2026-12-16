@@ -1,6 +1,14 @@
 var STORE_KEY = "topic-overlay.v1";
 var FIXED_KEY = "topic-overlay.fixed.v1"; // 固定コメントはviewに影響しないよう別キー
 var ROW_COLORS = ["#c41e3a", "#111111", "#e07b1f"];
+var COLOR_PRESETS = [
+	{ id: "red", name: "赤", colors: ["#c41e3a", "#111111", "#e07b1f"] },
+	{ id: "blue", name: "青", colors: ["#1d4ed8", "#0b1e3a", "#0891b2"] },
+	{ id: "green", name: "緑", colors: ["#15803d", "#052e16", "#65a30d"] },
+	{ id: "purple", name: "紫", colors: ["#7c3aed", "#1e1b4b", "#db2777"] },
+	{ id: "pink", name: "ピンク", colors: ["#ec4899", "#500724", "#f59e0b"] },
+	{ id: "mono", name: "モノクロ", colors: ["#111111", "#3f3f46", "#a1a1aa"] }
+];
 var DEFAULT_STATE = {
 	rows: [{ label: "話題", topic: "" }],
 	presets: ["おはよう挨拶募集中", "初見さん質問タイム"],
@@ -10,6 +18,7 @@ var DEFAULT_STATE = {
 		fontSize: 44,
 		align: "left",
 		rowColors: ROW_COLORS.slice(),
+		preset: "red",
 		textColor: "#ffffff",
 		labelColor: "#ffd166",
 		shine: true

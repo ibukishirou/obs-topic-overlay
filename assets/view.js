@@ -48,8 +48,25 @@
 		})();
 	}
 
+	var lastKey = null;
 	function render() {
 		var st = loadState();
+		// 色だけの変更はカードを作り直さず背景色だけ差し替える（チラチラ防止）
+		var key = JSON.stringify([st.rows, st.style.theme, st.style.font, st.style.fontSize, st.style.align, st.style.shine, window.innerWidth]);
+		if (key === lastKey) {
+			var pills = wrap.querySelectorAll(".pill");
+			var visible = st.rows.map(function (row, i) { return { row: row, i: i }; })
+				.filter(function (x) { return !x.row.hidden && x.row.topic.trim(); });
+			if (pills.length === visible.length) {
+				visible.forEach(function (x, j) {
+					var bg = st.style.rowColors[x.i] || ROW_COLORS[x.i] || ROW_COLORS[0];
+					pills[j].style.background = st.style.theme === "glass" ? hexToRgba(bg, 0.98) : bg;
+					if (st.style.theme === "frameless") pills[j].style.boxShadow = shadowFor(bg);
+				});
+				return;
+			}
+		}
+		lastKey = key;
 		var s = st.style;
 		var f = FONTS[s.font] || FONTS["zen-maru"];
 		var size = s.fontSize * window.innerWidth / 1080;
