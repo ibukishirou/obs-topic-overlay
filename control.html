@@ -15,9 +15,9 @@
 	</header>
 
 	<section class="tabpane is-on" id="pane-topic" role="tabpanel" aria-labelledby="tab-topic" data-pane="topic">
-		<button type="button" id="applyRows" class="applybtn">反映</button>
 		<div id="rows"></div>
 		<button type="button" id="addRow" class="addbtn">＋ 追加</button>
+		<button type="button" id="applyRows" class="applybtn">反映</button>
 		<div class="secttl">プリセット</div>
 		<div id="presets"></div>
 		<button type="button" id="addPreset" class="addbtn">選択中の段の話題を保存</button>
@@ -51,6 +51,9 @@
 		</select></div>
 		<div class="field"><span class="flabel">文字サイズ</span><input type="range" id="fontSize" min="20" max="96" step="1"><span class="opval" id="fontSizeText"></span></div>
 		<div class="field"><span class="flabel">揃え</span><span class="segset" role="group" aria-label="揃え"><button type="button" class="seg" data-align="left">左</button><button type="button" class="seg" data-align="center">中央</button><button type="button" class="seg" data-align="right">右</button></span></div>
+
+		<div class="secttl big">操作設定</div>
+		<div class="field"><span class="flabel">Enterで反映</span><span class="segset" role="group" aria-label="Enterで反映"><button type="button" class="seg" data-enter="on">ON</button><button type="button" class="seg" data-enter="off">OFF</button></span></div>
 	</section>
 
 	<script src="assets/state.js"></script>

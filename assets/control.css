@@ -189,3 +189,5 @@ input[type="text"]:focus, textarea:focus { outline: 1px solid var(--accent); bor
 }
 .reset:hover { color: var(--text); }
 .reset svg { width: 16px; height: 16px; }
+
+#addRow { margin-bottom: 8px; }

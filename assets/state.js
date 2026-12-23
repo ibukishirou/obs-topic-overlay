@@ -21,7 +21,8 @@ var DEFAULT_STATE = {
 		preset: "red",
 		textColor: "#ffffff",
 		labelColor: "#ffd166",
-		shine: true
+		shine: true,
+		enterApply: true
 	}
 };
 function loadState() {

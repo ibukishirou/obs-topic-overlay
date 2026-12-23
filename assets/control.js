@@ -79,6 +79,7 @@
 			label.setAttribute("aria-label", (i + 1) + "段目のラベル");
 			label.addEventListener("focus", function () { select(i); });
 			label.addEventListener("input", function () { drafts[i].label = label.value; renderApply(); });
+			label.addEventListener("keydown", onEnterApply);
 			var del = document.createElement("button");
 			del.type = "button"; del.className = "del"; del.textContent = "×";
 			del.setAttribute("aria-label", (i + 1) + "段目を削除");
@@ -109,6 +110,7 @@
 			topic.setAttribute("aria-label", (i + 1) + "段目の話題");
 			topic.addEventListener("focus", function () { select(i); });
 			topic.addEventListener("input", function () { drafts[i].topic = topic.value; fit(topic); renderApply(); });
+			topic.addEventListener("keydown", onEnterApply);
 			requestAnimationFrame(function () { fit(topic); });
 
 			card.appendChild(r1); card.appendChild(topic);
@@ -174,10 +176,18 @@
 		});
 	}
 
-	$("applyRows").addEventListener("click", function () {
+	function applyRows() {
+		if (!isDirty()) return;
 		st.rows = drafts.map(function (d) { return { label: d.label, topic: d.topic, hidden: !!d.hidden }; });
 		commit(); renderApply();
-	});
+	}
+	$("applyRows").addEventListener("click", applyRows);
+	function onEnterApply(ev) {
+		if (st.style.enterApply === false) return;
+		if (ev.key !== "Enter" || ev.shiftKey || ev.isComposing || ev.keyCode === 229) return;
+		ev.preventDefault();
+		applyRows();
+	}
 
 	$("addRow").addEventListener("click", function () {
 		if (st.rows.length >= 3) return;
@@ -285,6 +295,20 @@
 		});
 	});
 	renderShine();
+
+	var enterSegs = document.querySelectorAll(".seg[data-enter]");
+	function renderEnter() {
+		enterSegs.forEach(function (b) {
+			b.classList.toggle("is-on", (b.dataset.enter === "on") === (st.style.enterApply !== false));
+		});
+	}
+	enterSegs.forEach(function (b) {
+		b.addEventListener("click", function () {
+			st.style.enterApply = b.dataset.enter === "on";
+			renderEnter(); commit();
+		});
+	});
+	renderEnter();
 
 	$("theme").value = st.style.theme;
 	$("theme").addEventListener("change", function () { st.style.theme = this.value; commit(); });
